@@ -11,13 +11,13 @@
 | 我负责的任务 Issue | https://github.com/sys-analysis-design-team/pi-hunnu-2026/issues/5 |
 | 功能实现 PR | https://github.com/sys-analysis-design-team/pi-hunnu-2026/pull/8 |
 | 源码基线提交 | `c3cc91632d0a1950fb122605b190233f2aa0006e` |
-| 完成日期 | 2026-12-10 |
+| 完成日期 | 2026-12-10（2026-12-14 整改并合并） |
 
 ## 分工
 
 | 组员 | 任务 Issue | 负责内容 |
 | --- | --- | --- |
-| 袁晨昕（NXZZYUAN） | #5 | 实现 `/changes` 扩展命令 |
+| 袁晨昕（NXZZYUAN） | #5 | 实现 `/changes` 扩展命令，评审并合并文档 PR |
 | nexus610 | #6 | 设计并执行验证用例（正常/边界/回归），评审实现 PR |
 | orihamaru | #7 | 编写 `/changes` 扩展运行说明 |
 
@@ -38,7 +38,22 @@
 
 另做了 4 个单元级校验（write+edit / 空会话 / 失败调用忽略 / 旧式单次 edit），全部通过。
 
+## 评审意见与整改
+
+nexus610 在 PR #8 提出两条意见，整改提交 `0d49b3281e3d760b26168b70fe0818ef004e398d`：
+
+1. **统计范围**：原实现用 `getEntries()` 会把切走的其他分支也计入；改为 `getBranch()`，只统计当前会话分支，输出中补充统计范围说明。
+2. **等价路径重复计数**：`demo.txt` 与 `./demo.txt` 原会分别统计；改为按 `resolve(cwd, path)` 归并（Windows 下忽略大小写），显示沿用首次出现的写法，不同目录下的同名文件仍分别统计。
+
+整改后验证：
+
+- 单元级测试 5/5 通过（路径归并 +4 -1、不同目录同名分开、空分支提示、不调用 `getEntries()`、失败 edit 忽略）；
+- 真实 RPC 端到端（`node cli.js --mode rpc` 执行 `/changes`）空会话与 write+edit 两种场景输出正确；
+- nexus610 复验通过（评审与验证记录见 PR #8 评论）。
+
 ## 评审与合并
 
-- 实现 PR：#8（`feat/changes-command` → `main`），由 nexus610 按验证用例复跑并留下评审意见后合并；
+- 实现 PR #8（`feat/changes-command` → `main`）：整改后合并为 `f4e0933`；
+- 运行说明 PR #9（`docs/08-运行说明.md`）：合并为 `2fe65c43`，为实践 8 验收使用的交付版本；
+- 文档补充 PR #10（运行说明截图与路径显示口径）：合并为 `07f2775e`，main 当前 HEAD；
 - 需求 Issue #4 在实践 8 集成验收通过后关闭。

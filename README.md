@@ -15,4 +15,5 @@
 | 实践课3 | [Pi Agent 源码安装与编译](practice-03/REPORT.md) | 环境检查、依赖安装、本地构建、源码入口与 dist 入口验证 |
 | 实践课4 | [Pi Agent 模型调用与运行流程](practice-04/REPORT.md) | 两处 [P4] 日志、重新构建、直接问答与读取文件两次会话对比 |
 | 实践课5 | [Pi Agent 源码泛读与功能定位](practice-05/REPORT.md) | 单轮工具调用时序图、`-c` 恢复会话与 `/new` 新会话对照 |
-| 实践课7 | [Pi Agent 小组协作开发（第 8 组）](practice-07/REPORT.md) | 任务 Issue 分工、`/changes` 扩展实现与 PR 评审、三类验收记录 |
+| 实践课7 | [Pi Agent 小组协作开发（第 8 组）](practice-07/REPORT.md) | 任务 Issue 分工、`/changes` 扩展实现与评审整改、三类验收记录 |
+| 实践课8 | [Pi Agent 小组功能验收（第 8 组）](practice-08/REPORT.md) | 非实现者合并后复验、需求关闭与看板、课程验收 Issue |
